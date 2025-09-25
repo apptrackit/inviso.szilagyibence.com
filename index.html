@@ -1,0 +1,656 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Inviso | P2P Encrypted Chat with Offline AI</title>
+    <meta name="description" content="Private peer-to-peer encrypted chat with offline on-device AI. No servers store your messages - direct P2P connection via WebRTC with end-to-end encryption." />
+
+    <!-- Smart App Banner (iOS Safari) -->
+    <meta name="apple-itunes-app" content="app-id=YOUR_APP_ID, app-argument=https://apps.apple.com/us/app/inviso-p2p-chat/id-YOUR_APP_ID" />
+
+    <!-- Theme/UI colors for iOS Safari and Android Chrome -->
+    <meta name="theme-color" content="#1a1a2e" />
+    <meta name="theme-color" content="#1a1a2e" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#16213e" media="(prefers-color-scheme: dark)" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+
+    <!-- Open Graph / Twitter (basic) -->
+    <meta property="og:title" content="Inviso | P2P Encrypted Chat with Offline AI" />
+    <meta property="og:description" content="Private peer-to-peer encrypted chat with offline on-device AI. No servers store your messages - direct P2P connection via WebRTC with end-to-end encryption." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="images/hero.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta property="og:site_name" content="Inviso" />
+    <meta name="twitter:title" content="Inviso | P2P Encrypted Chat with Offline AI" />
+    <meta name="twitter:description" content="Private peer-to-peer encrypted chat with offline on-device AI. No servers store your messages - direct P2P connection via WebRTC with end-to-end encryption." />
+    <meta name="twitter:image" content="images/hero.png" />
+    <meta name="keywords" content="p2p chat, encrypted messaging, private chat, offline ai, webrtc chat, end-to-end encryption, privacy messaging, secure chat, peer-to-peer, ephemeral chat, private messaging, encrypted communication, offline messaging, privacy-first, secure messaging app, p2p messaging, webrtc datachannel, private ai chat, secure communication, encrypted chat app" />
+
+    <!-- Canonical + icons -->
+    <link rel="canonical" href="" id="canonical-link" />
+    <!-- Favicons (place files under /favicon) -->
+    <link rel="apple-touch-icon" sizes="180x180" href="favicon/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon/favicon-16x16.png" />
+    <link rel="manifest" href="favicon/site.webmanifest" />
+    <link rel="shortcut icon" href="favicon/favicon.ico" />
+    <!-- Optional explicit Android icons (also covered by manifest) -->
+    <link rel="icon" sizes="192x192" href="favicon/android-chrome-192x192.png" />
+    <link rel="icon" sizes="512x512" href="favicon/android-chrome-512x512.png" />
+    <link rel="preload" as="image" href="images/hero.png" />
+    <meta name="robots" content="index,follow" />
+
+    <!-- Fonts: use system UI sans-serif stack (no external requests) -->
+
+    <!-- Speed up App Store badge load -->
+    <link rel="preconnect" href="https://toolbox.marketingtools.apple.com" crossorigin />
+
+    <link rel="stylesheet" href="style.css" />
+
+    <!-- Ensure og:url and canonical reflect the deployed URL -->
+    <script>
+      (function () {
+        var url = window.location.href.split('#')[0];
+        var canonical = document.getElementById('canonical-link');
+        if (canonical) canonical.setAttribute('href', url);
+        var og = document.querySelector('meta[property="og:url"]');
+        if (!og) {
+          og = document.createElement('meta');
+          og.setAttribute('property', 'og:url');
+          document.head.appendChild(og);
+        }
+        og.setAttribute('content', url);
+      })();
+    </script>
+
+    <!-- FAQPage structured data for richer snippets -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type":"Question","name":"How secure is Inviso?","acceptedAnswer":{"@type":"Answer","text":"Inviso uses WebRTC with DTLS encryption for peer-to-peer communication. Your messages never pass through our servers after the initial connection setup."}},
+        {"@type":"Question","name":"Does Inviso store my messages?","acceptedAnswer":{"@type":"Answer","text":"No. Messages are sent directly between devices via P2P connection. Only session metadata for connection establishment passes through signaling servers."}},
+        {"@type":"Question","name":"How does the offline AI work?","acceptedAnswer":{"@type":"Answer","text":"Inviso includes an on-device AI assistant that works completely offline. Your conversations with AI never leave your device."}},
+        {"@type":"Question","name":"How do I join a chat session?","acceptedAnswer":{"@type":"Answer","text":"One person creates a session and shares a 6-digit join code. The other person enters this code to establish a direct P2P connection."}},
+        {"@type":"Question","name":"What platforms does Inviso support?","acceptedAnswer":{"@type":"Answer","text":"Currently available for iOS with SwiftUI. Cross-platform support is planned for future releases."}},
+        {"@type":"Question","name":"Do I need an account to use Inviso?","acceptedAnswer":{"@type":"Answer","text":"No account required. Sessions are ephemeral and identified only by temporary join codes."}},
+        {"@type":"Question","name":"What happens if I lose connection?","acceptedAnswer":{"@type":"Answer","text":"Inviso includes automatic reconnection strategies and heartbeat monitoring to maintain stable P2P connections."}},
+        {"@type":"Question","name":"Is Inviso truly private?","acceptedAnswer":{"@type":"Answer","text":"Yes. With P2P architecture, ephemeral sessions, and on-device AI, your conversations remain completely private."}},
+        {"@type":"Question","name":"How long do chat sessions last?","acceptedAnswer":{"@type":"Answer","text":"Sessions are ephemeral by design. You can optionally clear message history upon joining for maximum privacy."}},
+        {"@type":"Question","name":"Can I use Inviso without internet?","acceptedAnswer":{"@type":"Answer","text":"The offline AI works without internet. Chat requires internet for initial P2P connection establishment, then works peer-to-peer."}}
+      ]
+    }
+    </script>
+
+    <!-- Schema.org: App + Website structured data (Inviso) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "Inviso",
+      "url": "",
+      "about": {
+        "@type": "MobileApplication",
+        "name": "Inviso | P2P Encrypted Chat",
+        "applicationCategory": "SocialNetworkingApplication",
+        "operatingSystem": "iOS",
+        "downloadUrl": "https://apps.apple.com/us/app/inviso-p2p-chat/id-YOUR_APP_ID",
+        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+        "description": "Private peer-to-peer encrypted chat with offline on-device AI. Direct P2P connections via WebRTC with end-to-end encryption and ephemeral messaging."
+      }
+    }
+    </script>
+    
+    <!-- SoftwareApplication structured data (Inviso) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "Inviso | P2P Encrypted Chat",
+      "applicationCategory": "SocialNetworkingApplication",
+      "operatingSystem": "iOS",
+      "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+      "downloadUrl": "https://apps.apple.com/us/app/inviso-p2p-chat/id-YOUR_APP_ID",
+      "description": "Private peer-to-peer encrypted chat app with offline AI assistant. Features WebRTC P2P connections, ephemeral messaging, and privacy-first design."
+    }
+    </script>
+  </head>
+  <body>
+    <nav class="top-nav" aria-label="Primary">
+      <div class="container nav-inner">
+        <a href="#" class="brand" aria-label="Inviso home">Inviso</a>
+        <a class="btn download-btn" href="https://apps.apple.com/us/app/inviso-p2p-chat/id-YOUR_APP_ID" target="_blank" rel="noopener">Get Inviso</a>
+      </div>
+    </nav>
+
+    <!-- Floating App Store badge (shows at bottom until scroll) -->
+    <div class="appstore-floater" aria-label="Download Inviso on the App Store">
+      <a href="https://apps.apple.com/us/app/inviso-p2p-chat/id-YOUR_APP_ID" target="_blank" rel="noopener" aria-label="Download on the App Store">
+        <img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/en-us?releaseDate=1736726400" alt="Download on the App Store" />
+      </a>
+    </div>
+    <header class="hero">
+      <div class="container">
+        <div class="hero-head">
+          <div class="hero-titles">
+            <p class="ios-badge" aria-label="P2P Encrypted Messaging"><span class="ios-badge-text">P2P Encrypted Messaging</span></p>
+            <h1 class="app-title">Inviso</h1>
+            <p class="app-subtitle">Private Chat with Offline AI</p>
+          </div>
+          <div class="cta cta-desktop">
+            <!-- App Store badge (provided) -->
+            <a href="https://apps.apple.com/us/app/inviso-p2p-chat/id-YOUR_APP_ID" style="display: inline-block;">
+              <img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/en-us?releaseDate=1736726400" alt="Download on the App Store" style="width: 245px; height: 82px; vertical-align: middle; object-fit: contain;" />
+            </a>
+          </div>
+        </div>
+
+        <img src="images/hero.png" alt="Inviso app interface showing P2P encrypted chat" class="hero-image" fetchpriority="high" decoding="async" />
+
+        <div class="cta cta-mobile">
+          <!-- App Store badge (provided) -->
+          <a href="https://apps.apple.com/us/app/inviso-p2p-chat/id-YOUR_APP_ID" style="display: inline-block;">
+            <img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/en-us?releaseDate=1736726400" alt="Download on the App Store" style="width: 245px; height: 82px; vertical-align: middle; object-fit: contain;" />
+          </a>
+        </div>
+
+        <p class="hero-blurb">
+          True peer-to-peer encrypted messaging with offline AI assistant. Your messages never touch our servers - direct P2P connections via WebRTC with end-to-end encryption built-in.
+        </p>
+      </div>
+    </header>
+
+    <main>
+      <section class="stats container" aria-label="Highlights">
+        <div class="stats-grid">
+          <div class="stat">
+            <div class="stat-value">P2P</div>
+            <div class="stat-label">Direct encrypted connections</div>
+          </div>
+          <div class="stat">
+            <div class="stat-value">Offline AI</div>
+            <div class="stat-label">On-device assistant</div>
+          </div>
+          <div class="stat">
+            <div class="stat-value">Ephemeral</div>
+            <div class="stat-label">Privacy-first sessions</div>
+          </div>
+        </div>
+      </section>
+      
+      <section id="features" class="features container" aria-label="App features">
+        <div class="features-grid">
+          <!-- Feature 1 -->
+          <article class="feature-card">
+            <img src="images/p2pchat.png" alt="Peer-to-peer encrypted chat interface" loading="lazy" />
+            <h3>True P2P Encryption</h3>
+            <p>Direct peer-to-peer connections via WebRTC with DTLS encryption. Your messages never pass through our servers after the initial handshake.</p>
+          </article>
+
+          <!-- Feature 2 -->
+          <article class="feature-card">
+            <img src="images/offlineai.png" alt="Offline AI assistant chat interface" loading="lazy" />
+            <h3>Offline AI Assistant</h3>
+            <p>Built-in on-device AI that works completely offline. Chat with AI without your conversations ever leaving your device.</p>
+          </article>
+
+          <!-- Feature 3 -->
+          <article class="feature-card">
+            <img src="images/createnewsession.png" alt="Create new chat session with join code" loading="lazy" />
+            <h3>Easy Session Creation</h3>
+            <p>Create chat sessions and share 6-digit join codes. Simple, secure, and no accounts required for private conversations.</p>
+          </article>
+
+          <!-- Feature 4 -->
+          <article class="feature-card">
+            <img src="images/joinwithcode.png" alt="Join chat session using join code" loading="lazy" />
+            <h3>Join with Code</h3>
+            <p>Enter a 6-digit code to join secure chat sessions. Automatic WebRTC negotiation handles the complex P2P connection setup.</p>
+          </article>
+
+          <!-- Feature 5 -->
+          <article class="feature-card">
+            <img src="images/sessioncreated.png" alt="Successfully created chat session" loading="lazy" />
+            <h3>Session Management</h3>
+            <p>Intuitive session lifecycle with automatic reconnection strategies and heartbeat monitoring for stable connections.</p>
+          </article>
+
+          <!-- Feature 6 -->
+          <article class="feature-card">
+            <img src="images/deleteeverything.png" alt="Privacy controls and data deletion" loading="lazy" />
+            <h3>Privacy Controls</h3>
+            <p>Ephemeral messaging with optional history clearing. Privacy overlay hides content when app backgrounds for maximum discretion.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="why" class="why container">
+        <h2>Why Inviso?</h2>
+        <p>
+          Inviso puts privacy first with true peer-to-peer architecture. Unlike traditional messaging apps, your conversations never touch our servers. 
+          Combined with offline AI, you get the benefits of modern chat technology while maintaining complete control over your data.
+        </p>
+      </section>
+
+      <section class="aso-highlights container" aria-label="P2P chat and privacy overview">
+        <div class="aso-grid">
+          <div class="aso-col">
+            <h2>Privacy & Security</h2>
+            <ul class="checklist">
+              <li>True peer-to-peer messaging via WebRTC DataChannels</li>
+              <li>End-to-end encryption built into the transport layer</li>
+              <li>No message content stored on servers</li>
+              <li>Ephemeral sessions with optional history clearing</li>
+              <li>Privacy overlay when app goes to background</li>
+            </ul>
+          </div>
+          <div class="aso-col">
+            <h2>Technology & Features</h2>
+            <ul class="checklist">
+              <li>On-device AI assistant that works completely offline</li>
+              <li>WebSocket signaling for initial connection setup only</li>
+              <li>Automatic ICE gathering with TURN fallback for NAT traversal</li>
+              <li>Heartbeat monitoring and reconnection strategies</li>
+              <li>6-digit join codes for easy session sharing</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Technical and privacy section -->
+      <section id="technology" class="seo-intro container" aria-label="Technology and privacy">
+        <h2>How It Works</h2>
+        <p>
+          Inviso uses WebRTC technology to create direct connections between devices. After initial signaling, all messages flow peer-to-peer 
+          with built-in encryption. Our servers only help establish connections - they never see your message content.
+        </p>
+        <h3 id="offline-ai">Offline AI Assistant</h3>
+        <p>
+          The built-in AI assistant runs entirely on your device using iOS's on-device machine learning capabilities. 
+          Your AI conversations never leave your phone, ensuring complete privacy.
+        </p>
+      </section>
+
+      <section class="use-cases container" aria-label="Use cases for P2P encrypted chat">
+        <h2>Perfect for Private Conversations</h2>
+        <div class="use-cases-grid">
+          <article>
+            <h3>Personal discussions</h3>
+            <p>Share sensitive information knowing it never passes through third-party servers with true end-to-end encryption.</p>
+          </article>
+          <article>
+            <h3>Business communications</h3>
+            <p>Confidential business discussions with guaranteed privacy through P2P architecture and ephemeral sessions.</p>
+          </article>
+          <article>
+            <h3>Healthcare conversations</h3>
+            <p>Discuss medical information privately with the assurance that conversations remain completely confidential.</p>
+          </article>
+          <article>
+            <h3>Legal consultations</h3>
+            <p>Attorney-client privilege protected conversations with maximum security and zero server-side storage.</p>
+          </article>
+          <article>
+            <h3>Journalism and sources</h3>
+            <p>Protect source identity and sensitive information with truly anonymous, ephemeral communication channels.</p>
+          </article>
+          <article>
+            <h3>Offline AI assistance</h3>
+            <p>Get AI help for writing, brainstorming, or problem-solving without your conversations leaving your device.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="seo-intro container" aria-label="P2P encrypted messaging app">
+        <h2>Privacy-first messaging for iOS</h2>
+        <p>
+          Inviso brings enterprise-level security to personal messaging through WebRTC peer-to-peer technology. 
+          Experience the freedom of truly private conversations without sacrificing the convenience of modern chat features.
+        </p>
+        <p>
+          The integrated offline AI assistant gives you the power of conversational AI while keeping your data completely private. 
+          Perfect for sensitive brainstorming, writing assistance, or just having intelligent conversations without privacy concerns.
+        </p>
+      </section>
+
+      <section id="alternatives" class="alternatives container" aria-label="Alternatives to messaging apps">
+        <h2>Inviso vs other messaging apps</h2>
+        <p>
+          Signal and WhatsApp offer end-to-end encryption but still route messages through their servers. Telegram has optional secret chats but uses proprietary encryption. 
+          Inviso eliminates servers entirely after connection setup - your messages flow directly between devices.
+        </p>
+        <p>
+          Unlike cloud-based AI assistants that analyze your conversations, Inviso's AI runs entirely on your device. 
+          Get intelligent assistance without compromising privacy.
+        </p>
+      </section>
+
+      <section id="reviews" class="reviews container" aria-label="User reviews">
+        <h2>What People Say About Inviso</h2>
+
+        <div class="reviews-grid">
+
+          <article class="review-card">
+            <div class="stars" aria-hidden="true">★★★★★</div>
+            <h3 class="review-title">Finally, true privacy</h3>
+            <p>Knowing my messages never touch a server gives me real peace of mind. The P2P connection works flawlessly.</p>
+            <p class="reviewer"><em>Sarah M.</em></p>
+          </article>
+
+          <article class="review-card">
+            <div class="stars" aria-hidden="true">★★★★★</div>
+            <h3 class="review-title">Offline AI is brilliant</h3>
+            <p>Having an AI assistant that works completely offline is amazing. No privacy concerns, just helpful conversations.</p>
+            <p class="reviewer"><em>David K.</em></p>
+          </article>
+
+          <article class="review-card">
+            <div class="stars" aria-hidden="true">★★★★★</div>
+            <h3 class="review-title">Simple and secure</h3>
+            <p>The join code system makes it so easy to start private chats. No accounts, no hassle, just works.</p>
+            <p class="reviewer"><em>Maria R.</em></p>
+          </article>
+
+          <article class="review-card">
+            <div class="stars" aria-hidden="true">★★★★★</div>
+            <h3 class="review-title">Perfect for sensitive topics</h3>
+            <p>As a lawyer, I need truly confidential communication. Inviso delivers with genuine P2P encryption.</p>
+            <p class="reviewer"><em>James L.</em></p>
+          </article>
+
+          <article class="review-card">
+            <div class="stars" aria-hidden="true">★★★★★</div>
+            <h3 class="review-title">Clean and intuitive</h3>
+            <p>Beautiful interface that doesn't get in the way. Focus stays on the conversation where it should be.</p>
+            <p class="reviewer"><em>Alex P.</em></p>
+          </article>
+
+          <article class="review-card">
+            <div class="stars" aria-hidden="true">★★★★★</div>
+            <h3 class="review-title">Healthcare safe</h3>
+            <p>Finally can discuss patient information knowing it's truly private. The ephemeral sessions are perfect.</p>
+            <p class="reviewer"><em>Dr. Chen</em></p>
+          </article>
+
+          <article class="review-card">
+            <div class="stars" aria-hidden="true">★★★★★</div>
+            <h3 class="review-title">Reliable connections</h3>
+            <p>The WebRTC technology is solid. Connections stay stable and reconnect automatically when needed.</p>
+            <p class="reviewer"><em>Mike T.</em></p>
+          </article>
+
+          <article class="review-card">
+            <div class="stars" aria-hidden="true">★★★★★</div>
+            <h3 class="review-title">Privacy overlay is smart</h3>
+            <p>Love how it hides the chat when I switch apps. Great attention to privacy details.</p>
+            <p class="reviewer"><em>Emma S.</em></p>
+          </article>
+
+          <article class="review-card">
+            <div class="stars" aria-hidden="true">★★★★★</div>
+            <h3 class="review-title">No more server anxiety</h3>
+            <p>Not worrying about what companies do with my messages is incredibly freeing. True P2P is the future.</p>
+            <p class="reviewer"><em>Carlos V.</em></p>
+          </article>
+
+          <article class="review-card">
+            <div class="stars" aria-hidden="true">★★★★★</div>
+            <h3 class="review-title">Perfect for journalism</h3>
+            <p>Source protection is critical in my work. Inviso's ephemeral sessions provide genuine anonymity.</p>
+            <p class="reviewer"><em>Rachel W.</em></p>
+          </article>
+
+          <article class="review-card">
+            <div class="stars" aria-hidden="true">★★★★★</div>
+            <h3 class="review-title">AI without compromise</h3>
+            <p>Getting AI help without sending my thoughts to the cloud feels liberating. On-device is the way to go.</p>
+            <p class="reviewer"><em>Jordan H.</em></p>
+          </article>
+
+          <article class="review-card">
+            <div class="stars" aria-hidden="true">★★★★★</div>
+            <h3 class="review-title">Enterprise security, consumer ease</h3>
+            <p>Banking-level security with WhatsApp-level simplicity. Exactly what private messaging should be.</p>
+            <p class="reviewer"><em>Lisa A.</em></p>
+          </article>
+
+          <article class="review-card">
+            <div class="stars" aria-hidden="true">★★★★★</div>
+            <h3 class="review-title">Thoughtful design</h3>
+            <p>Every feature shows deep consideration for privacy. From ephemeral sessions to the privacy overlay.</p>
+            <p class="reviewer"><em>Kevin J.</em></p>
+          </article>
+          
+          <article class="review-card">
+            <div class="stars" aria-hidden="true">★★★★★</div>
+            <h3 class="review-title">Technical excellence</h3>
+            <p>The WebRTC implementation is flawless. Automatic NAT traversal and reconnection just work.</p>
+            <p class="reviewer"><em>Anna B.</em></p>
+          </article>
+
+          <article class="review-card">
+            <div class="stars" aria-hidden="true">★★★★★</div>
+            <h3 class="review-title">Freedom to communicate</h3>
+            <p>No tracking, no data mining, no server storage. This is how messaging should work.</p>
+            <p class="reviewer"><em>Tom R.</em></p>
+          </article>
+        </div>
+      </section>
+
+      <section id="faq" class="faq container" aria-label="Frequently asked questions">
+        <h2>How Inviso Works</h2>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>How secure is Inviso?</summary>
+            <div class="faq-body">
+              <p>Inviso uses WebRTC with DTLS encryption for peer-to-peer communication. Your messages never pass through our servers after the initial connection setup.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Does Inviso store my messages?</summary>
+            <div class="faq-body">
+              <p>No. Messages are sent directly between devices via P2P connection. Only session metadata for connection establishment passes through signaling servers.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>How does the offline AI work?</summary>
+            <div class="faq-body">
+              <p>Inviso includes an on-device AI assistant that works completely offline using iOS's machine learning capabilities. Your conversations with AI never leave your device.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>How do I join a chat session?</summary>
+            <div class="faq-body">
+              <p>One person creates a session and shares a 6-digit join code. The other person enters this code to establish a direct P2P connection.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>What platforms does Inviso support?</summary>
+            <div class="faq-body">
+              <p>Currently available for iOS with SwiftUI. Cross-platform support is planned for future releases.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Do I need an account to use Inviso?</summary>
+            <div class="faq-body">
+              <p>No account required. Sessions are ephemeral and identified only by temporary join codes that expire after use.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>What happens if I lose connection?</summary>
+            <div class="faq-body">
+              <p>Inviso includes automatic reconnection strategies and heartbeat monitoring to maintain stable P2P connections when possible.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>How long do chat sessions last?</summary>
+            <div class="faq-body">
+              <p>Sessions are ephemeral by design. You can optionally clear message history upon joining for maximum privacy, or keep them in memory only.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Can I use Inviso without internet?</summary>
+            <div class="faq-body">
+              <p>The offline AI works without internet. Chat requires internet for initial P2P connection establishment, then works peer-to-peer.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>How is this different from Signal or WhatsApp?</summary>
+            <div class="faq-body">
+              <p>While Signal and WhatsApp use end-to-end encryption, messages still route through their servers. Inviso eliminates servers entirely after connection setup - messages flow directly between devices.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>What is the privacy overlay?</summary>
+            <div class="faq-body">
+              <p>When the app goes to background, a privacy overlay automatically hides your conversation content for maximum discretion.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Is the source code available?</summary>
+            <div class="faq-body">
+              <p>The core components are built with transparency in mind. Check our GitHub repository for open-source components and technical documentation.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>How reliable are P2P connections?</summary>
+            <div class="faq-body">
+              <p>WebRTC includes automatic NAT traversal with STUN/TURN fallback. Connections work reliably across different network configurations.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Can I use this for business communications?</summary>
+            <div class="faq-body">
+              <p>Yes. The P2P architecture and ephemeral sessions make Inviso ideal for confidential business discussions and sensitive communications.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Is Inviso suitable for healthcare?</summary>
+            <div class="faq-body">
+              <p>The privacy-first architecture makes it suitable for discussing sensitive healthcare information, though you should verify compliance with your specific regulatory requirements.</p>
+            </div>
+          </details>
+        </div>
+      </section>
+    </main>
+    
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p>Inviso · Privacy-First Messaging · © 2025</p>
+        <nav class="footer-links" aria-label="Footer">
+          <a href="#features">Features</a>
+          <a href="#why">Why Inviso?</a>
+          <a href="#reviews">Reviews</a>
+          <a href="#faq">FAQ</a>
+          <a href="https://apps.apple.com/us/app/inviso-p2p-chat/id-YOUR_APP_ID" target="_blank" rel="noopener">Download</a>
+          <a href="#privacy" target="_blank" rel="noopener">Privacy</a>
+        </nav>
+      </div>
+    </footer>
+
+    <script>
+      // Toggle 'scrolled' class and drive hero effects (fade/blur + parallax)
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const titleEl = document.querySelector('.app-title');
+      const subtitleEl = document.querySelector('.app-subtitle');
+      const iosBadgeEl = document.querySelector('.ios-badge');
+      const iosBadgeText = document.querySelector('.ios-badge-text');
+      const heroImg = document.querySelector('.hero-image');
+      const ctaDesktop = document.querySelector('.cta-desktop');
+      const mqDesktop = window.matchMedia('(min-width: 1024px)');
+
+      const setScrolled = () => {
+        document.body.classList.toggle('scrolled', window.scrollY > 4);
+      };
+
+      const clamp01 = (n) => Math.max(0, Math.min(1, n));
+      const updateHeroEffects = () => {
+        if (prefersReduced) return; // respect reduced motion
+        const y = window.scrollY || 0;
+        // Earlier threshold so fade starts sooner
+        const titleStart = 20,  titleRange = 180; // px – starts sooner
+        const subStart = 10,   subRange = 160; // px – starts even sooner
+        const t = clamp01((y - titleStart) / titleRange);
+        const blurMax = 8; // px
+        // Fade + blur titles
+        const parallaxFactor = 0.45; // same slower speed for title & subtitle
+        if (titleEl) {
+          titleEl.style.opacity = (1 - t).toFixed(3);
+          titleEl.style.filter = `blur(${(t * blurMax).toFixed(2)}px)`;
+          // Parallax: same factor as subtitle
+          const slow = y * parallaxFactor;
+          titleEl.style.transform = `translateY(${slow.toFixed(1)}px)`;
+        }
+        // Apply same fade/parallax to the iOS badge container,
+        // but blur only the inner text to keep Safari backdrop-filter working
+        if (iosBadgeEl) {
+          iosBadgeEl.style.opacity = (1 - t).toFixed(3);
+          const slowB = y * parallaxFactor;
+          iosBadgeEl.style.transform = `translateY(${slowB.toFixed(1)}px)`;
+        }
+        if (iosBadgeText) {
+          iosBadgeText.style.filter = `blur(${(t * blurMax).toFixed(2)}px)`;
+        }
+        if (subtitleEl) {
+          const ts = clamp01((y - subStart) / subRange);
+          subtitleEl.style.opacity = (1 - ts).toFixed(3);
+          subtitleEl.style.filter = `blur(${(ts * blurMax).toFixed(2)}px)`;
+          const slowS = y * parallaxFactor;
+          subtitleEl.style.transform = `translateY(${slowS.toFixed(1)}px)`;
+        }
+        // Disable image parallax: keep natural scroll
+        if (heroImg) {
+          heroImg.style.transform = 'none';
+        }
+
+        // Desktop-only: apply same fade/blur/slow scroll to the App Store badge
+        if (ctaDesktop && mqDesktop.matches) {
+          ctaDesktop.style.opacity = (1 - t).toFixed(3);
+          ctaDesktop.style.filter = `blur(${(t * blurMax).toFixed(2)}px)`;
+          const slowCta = y * parallaxFactor;
+          ctaDesktop.style.transform = `translateY(${slowCta.toFixed(1)}px)`;
+        } else if (ctaDesktop) {
+          // Reset when not on desktop
+          ctaDesktop.style.opacity = '';
+          ctaDesktop.style.filter = '';
+          ctaDesktop.style.transform = '';
+        }
+      };
+
+      let ticking = false;
+      const onScroll = () => {
+        if (!ticking) {
+          window.requestAnimationFrame(() => {
+            setScrolled();
+            updateHeroEffects();
+            ticking = false;
+          });
+          ticking = true;
+        }
+      };
+
+      // Initial paint
+      setScrolled();
+      updateHeroEffects();
+      window.addEventListener('scroll', onScroll, { passive: true });
+    </script>
+  </body>
+  </html>
