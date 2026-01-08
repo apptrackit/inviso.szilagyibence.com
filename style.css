@@ -132,7 +132,7 @@ img {
 /* Hero */
 .hero {
   text-align: center;
-  padding: calc(80px + env(safe-area-inset-top)) 0 28px; /* account for iOS notch area */
+  padding: calc(80px + env(safe-area-inset-top)) 0 60px; /* account for iOS notch area + bottom space */
   position: relative;
   overflow: visible;
 }
